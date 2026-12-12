@@ -9,3 +9,6 @@ var reminderInput = document.getElementById("reminder-hours");
 var notifyButton = document.getElementById("enable-notifications");
 var cardsDiv = document.getElementById("cards");
 var emptyMessage = document.getElementById("empty-message");
+
+var deadlines = [];
+var notifiedIds = [];
