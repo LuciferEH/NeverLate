@@ -175,7 +175,7 @@ button:focus-visible {
 
 /* Empty deadline message */
 #empty-message {
-  margin: 24px 0;
+  margin: 24px ;
   color: var(--color-muted);
   text-align: center;
 }
@@ -192,11 +192,11 @@ button:focus-visible {
 
   #deadline-form,
   section {
-    gap: 10px;
+    gap: 13px;
     padding: 16px;
   }
 
   button {
-    width: 100%;
+    width: 90%;
   }
 }
