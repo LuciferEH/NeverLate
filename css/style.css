@@ -7,7 +7,7 @@
   --color-border: #d7dde5;
   --color-primary: #3157a4;
   --color-primary-hover: #254582;
-  --color-urgent: #c62828;
+  --color-urgent: red;
   --color-urgent-bg: #fff0f0;
   --color-soon: #d49a00;
   --color-soon-bg: #fff8df;
@@ -23,7 +23,7 @@
 
 body {
   margin: 0;
-  padding: 32px 16px;
+  padding: 32px 18px;
   background: var(--color-page);
   color: var(--color-text);
   font-family: Arial, Helvetica, sans-serif;
@@ -35,7 +35,7 @@ header,
 #deadline-form,
 section,
 main {
-  width: 100%;
+  width: 90%;
   max-width: 700px;
   margin-right: auto;
   margin-left: auto;
@@ -78,7 +78,7 @@ section {
   margin-bottom: 28px;
 }
 
-/* for Labels and fir form fields */
+/* for Labels and for form fields */
 label {
   display: block;
   margin-bottom: -8px;
@@ -100,7 +100,7 @@ select {
 input:focus,
 select:focus {
   border-color: var(--color-primary);
-  outline: 2px solid rgb(49 87 164 / 18%);
+  outline: 2px solid rgb(50,87,164,0.35);
 }
 
 /* Buttons */
@@ -183,11 +183,11 @@ button:focus-visible {
 /* ts for Small screen layout */
 @media (max-width: 600px) {
   body {
-    padding: 20px 12px;
+    padding: 15px 12px;
   }
 
   header h1 {
-    font-size: 1.8rem;
+    font-size: 19px;
   }
 
   #deadline-form,
