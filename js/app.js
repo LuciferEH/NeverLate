@@ -1,4 +1,5 @@
-// Getting HTML Elements
+
+ // Getting HTML Elements
 var form = document.getElementById("deadline-form");
 
 var titleInput = document.getElementById("title");
@@ -26,8 +27,8 @@ var notifiedIds = [];
 
 // saving deadline function
 
-function saveDeadline(deadline) {
-    var data = JSON.stringify(deadline);
+function saveDeadlines() {
+    var data = JSON.stringify(deadlines);
     localStorage.setItem("deadlines", data);
 }
 
@@ -75,8 +76,59 @@ function loadDeadlines() {
 
     } catch (error) {
 
-        // if saved data is incorrec I will start with empty arrays
+        // if saved data is incorrect, start with empty arrays
         deadlines = [];
         notifiedIds = [];
     }
+}
+
+// ADDING Deadline function
+
+function addDeadline(event) {
+
+    // preventing page from refreshing
+    event.preventDefault();
+
+    // getting values entered by the user
+
+    var title = titleInput.value.trim();
+    var course = courseInput.value.trim();
+    var date = dateInput.value;
+    var time = timeInput.value;
+
+    // checking if any field is empty
+
+    if (title === "" || course === "" ||
+        date === "" || time === "") {
+
+        alert("Please fill in every deadline field.");
+        return;
+    }
+
+    // creating new deadline object
+
+    var newDeadline = {
+
+        id: Date.now() + "-" + Math.floor(Math.random() * 1000),
+
+        title: title,
+
+        course: course,
+
+        dueDate: new Date(date + "T" + time),
+
+        completed: false
+    };
+
+    // adding the object to the array
+    deadlines.push(newDeadline);
+
+    // saving updated deadlines
+    saveDeadlines();
+
+    // clearing the form
+    form.reset();
+
+    // displaying updated deadlines
+    renderDeadlines();
 }
