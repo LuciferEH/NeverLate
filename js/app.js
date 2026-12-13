@@ -19,3 +19,14 @@ var notifyButton = document.getElementById("enable-notifications");
 
 var cardsDiv = document.getElementById("cards");
 var emptyMessage = document.getElementById("empty-message");
+
+// variables
+var deadlines = [];
+var notifiedIds = [];
+
+// saving deadline function
+
+function saveDeadline(deadline) {
+    var data = JSON.stringify(deadline);
+    localStorage.setItem("deadlines", data);
+}
