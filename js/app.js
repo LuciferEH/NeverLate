@@ -154,7 +154,7 @@ function deleteDeadline(id) {
     renderDeadlines();
 }
 
-// marking deadline complete 
+// marking deadline complete function
 
 function toggleDeadline(id) {
 
@@ -169,4 +169,53 @@ function toggleDeadline(id) {
     saveDeadlines();
 
     renderDeadlines();
+}
+
+// updating course filter 
+
+function updateCourseFilter() {
+
+    if (!filterCourse) {
+        return;
+    }
+
+    var selectedCourse = filterCourse.value;
+
+    var courses = [];
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        var course = deadlines[i].course;
+
+        var found = false;
+
+        for (var j = 0; j < courses.length; j++) {
+
+            if (courses[j] === course) {
+                found = true;
+            }
+        }
+
+        if (!found) {
+            courses.push(course);
+        }
+    }
+
+    filterCourse.innerHTML = '<option value="all">All Courses</option>';
+
+    for (var i = 0; i < courses.length; i++) {
+
+        var option = document.createElement("option");
+
+        option.value = courses[i];
+        option.textContent = courses[i];
+
+        filterCourse.appendChild(option);
+    }
+
+    filterCourse.value = selectedCourse;
+
+    if (filterCourse.value !== selectedCourse) {
+        filterCourse.value = "all";
+    }
 }
