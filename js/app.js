@@ -219,3 +219,28 @@ function updateCourseFilter() {
         filterCourse.value = "all";
     }
 }
+
+// getting deadline status
+
+function getDeadlineState(deadline) {
+
+    var now = new Date();
+
+    var difference = deadline.dueDate - now;
+
+    if (deadline.completed) {
+        return "Completed";
+    }
+
+    if (difference < 0) {
+        return "Overdue";
+    }
+
+    var hours = Math.floor(difference / (1000 * 60 * 60));
+
+    if (hours < 24) {
+        return "Due Soon";
+    }
+
+    return "Upcoming";
+}
