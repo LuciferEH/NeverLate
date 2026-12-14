@@ -132,3 +132,24 @@ function addDeadline(event) {
     // displaying updated deadlines
     renderDeadlines();
 }
+
+// deleting deadline function
+
+function deleteDeadline(id) {
+
+    var newDeadlines = [];
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        if (deadlines[i].id !== id) {
+
+            newDeadlines.push(deadlines[i]);
+        }
+    }
+
+    deadlines = newDeadlines;
+
+    saveDeadlines();
+
+    renderDeadlines();
+}
