@@ -2,12 +2,16 @@
 * {
   box-sizing: border-box;
 }
+p{
+  color: #FFFDD0;
+}
+
 
 body {
   max-width: 720px;
   margin: 0 auto;
   padding: 20px;
-  background: #f4f6f8;
+  background: #770737;
   color: #202938;
   font-family: Arial, sans-serif;
 }
@@ -19,7 +23,7 @@ header {
 }
 
 header h1 {
-  color: brown;
+  color: #FFFDD0;
 }
 
 /*  Form and controls */
@@ -35,7 +39,7 @@ section {
   border-radius: 8px;
 }
 
-/* 4. Labels and inputs */
+/* this part is for the Labels and the inputs */
 label {
   font-weight: bold;
 }
@@ -102,6 +106,7 @@ button {
   text-align: center;
 }
 
+
 /* if its a  Phone screen */
 @media (max-width: 600px) {
   body {
@@ -112,4 +117,8 @@ button {
     flex-direction: column;
     gap: 10px;
   }
+  button:hover {
+  background: red;
+}
+
 }
