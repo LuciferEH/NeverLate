@@ -1,202 +1,37 @@
-/* Color palette */
-:root {
-  --color-page: #f4f6f8;
-  --color-surface: #ffffff;
-  --color-text: #243042;
-  --color-muted: #6b7280;
-  --color-border: #d7dde5;
-  --color-primary: #3157a4;
-  --color-primary-hover: #254582;
-  --color-urgent: red;
-  --color-urgent-bg: #fff0f0;
-  --color-soon: #d49a00;
-  --color-soon-bg: #fff8df;
-  --color-later: #32834a;
-  --color-later-bg: #edf8ef;
-  --color-done-bg: #eceff1;
-}
 
-/* the basse styles */
+/* the Body */
 * {
   box-sizing: border-box;
 }
-
+ 
 body {
-  margin: 0;
-  padding: 32px 18px;
-  background: var(--color-page);
-  color: var(--color-text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
-}
-
-/* Centered page sections */
-header,
-#deadline-form,
-section,
-main {
-  width: 90%;
   max-width: 700px;
-  margin-right: auto;
-  margin-left: auto;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f4f6f8;
+  color: #202938;
+  font-family: Arial, sans-serif;
 }
-
-/* Header */
+ 
+/* 2. te Header */
 header {
-  margin-bottom: 24px;
   text-align: center;
-}
-
-header h1 {
-  margin: 0 0 8px;
-  font-size: 2.25rem;
-}
-
-header p {
-  margin: 0;
-  color: var(--color-muted);
-}
-
-/* Form and controls layout */
-#deadline-form,
-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-  box-shadow: 0 3px 12px rgb(36 48 66 / 6%);
-}
-
-#deadline-form {
   margin-bottom: 20px;
 }
-
+ 
+header h1 {
+  color: brown;
+}
+ 
+/* 3. Form and controls */
+#deadline-form,
 section {
-  margin-bottom: 28px;
-}
-
-/* for Labels and for form fields */
-label {
-  display: block;
-  margin-bottom: -8px;
-  font-weight: 600;
-}
-
-input,
-select {
-  width: 100%;
-  min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 7px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-}
-
-input:focus,
-select:focus {
-  border-color: var(--color-primary);
-  outline: 2px solid rgb(50,87,164,0.35);
-}
-
-/* Buttons */
-button {
-  padding: 11px 16px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--color-primary);
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-
-button:hover {
-  background: var(--color-primary-hover);
-}
-
-button:focus-visible {
-  outline: 3px solid rgb(49 87 164 / 35%);
-  outline-offset: 2px;
-}
-
-/* Deadliine cards */
-#cards {
-  display: grid;
-  gap: 14px;
-}
-
-.card {
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-surface);
-  box-shadow: 0 2px 8px rgb(36 48 66 / 7%);
-}
-
-/* Card urgency states */
-.card.urgent {
-  border-left: 5px solid var(--color-urgent);
-  background: var(--color-urgent-bg);
-}
-
-.card.soon {
-  border-left: 5px solid var(--color-soon);
-  background: var(--color-soon-bg);
-}
-
-.card.later {
-  border-left: 5px solid var(--color-later);
-  background: var(--color-later-bg);
-}
-
-.card.done {
-  background: var(--color-done-bg);
-}
-
-.card.done h3,
-.card.done .card-title {
-  text-decoration: line-through;
-}
-
-/* its fir Delete button */
-.delete-btn {
-  background: var(--color-urgent);
-}
-
-.delete-btn:hover {
-  background: #a61f1f;
-}
-
-/* Empty deadline message */
-#empty-message {
-  margin: 24px ;
-  color: var(--color-muted);
-  text-align: center;
-}
-
-/* ts for Small screen layout */
-@media (max-width: 600px) {
-  body {
-    padding: 15px 12px;
-  }
-
-  header h1 {
-    font-size: 19px;
-  }
-
-  #deadline-form,
-  section {
-    gap: 13px;
-    padding: 16px;
-  }
-
-  button {
-    width: 90%;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
 }
