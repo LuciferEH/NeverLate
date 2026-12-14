@@ -5,6 +5,29 @@
 p{
   color: #FFFDD0;
 }
+.photo-strip {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.photo-strip img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 253, 208, 0.3);
+}
+.side-pic {
+  display: block;
+  width: 50%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 253, 208, 0.3);
+}
+
 
 
 nav {
@@ -42,6 +65,7 @@ header {
 
 header h1 {
   color: #FFFDD0;
+  font-size: 50px;
 }
 #yay{
   color: #4C1C24;
