@@ -153,3 +153,20 @@ function deleteDeadline(id) {
 
     renderDeadlines();
 }
+
+// marking deadline complete 
+
+function toggleDeadline(id) {
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        if (deadlines[i].id === id) {
+
+            deadlines[i].completed = !deadlines[i].completed;
+        }
+    }
+
+    saveDeadlines();
+
+    renderDeadlines();
+}
