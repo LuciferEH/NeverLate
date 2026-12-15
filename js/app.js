@@ -154,7 +154,7 @@ function deleteDeadline(id) {
     renderDeadlines();
 }
 
-// marking deadline complete 
+// marking deadline complete function
 
 function toggleDeadline(id) {
 
@@ -169,4 +169,78 @@ function toggleDeadline(id) {
     saveDeadlines();
 
     renderDeadlines();
+}
+
+// updating course filter 
+
+function updateCourseFilter() {
+
+    if (!filterCourse) {
+        return;
+    }
+
+    var selectedCourse = filterCourse.value;
+
+    var courses = [];
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        var course = deadlines[i].course;
+
+        var found = false;
+
+        for (var j = 0; j < courses.length; j++) {
+
+            if (courses[j] === course) {
+                found = true;
+            }
+        }
+
+        if (!found) {
+            courses.push(course);
+        }
+    }
+
+    filterCourse.innerHTML = '<option value="all">All Courses</option>';
+
+    for (var i = 0; i < courses.length; i++) {
+
+        var option = document.createElement("option");
+
+        option.value = courses[i];
+        option.textContent = courses[i];
+
+        filterCourse.appendChild(option);
+    }
+
+    filterCourse.value = selectedCourse;
+
+    if (filterCourse.value !== selectedCourse) {
+        filterCourse.value = "all";
+    }
+}
+
+// getting deadline status
+
+function getDeadlineState(deadline) {
+
+    var now = new Date();
+
+    var difference = deadline.dueDate - now;
+
+    if (deadline.completed) {
+        return "Completed";
+    }
+
+    if (difference < 0) {
+        return "Overdue";
+    }
+
+    var hours = Math.floor(difference / (1000 * 60 * 60));
+
+    if (hours < 24) {
+        return "Due Soon";
+    }
+
+    return "Upcoming";
 }
