@@ -453,3 +453,31 @@ function checkReminders() {
         }
     }
 }
+
+// Event listners
+
+form.addEventListener("submit", addDeadline);
+
+if (searchInput) {
+
+    searchInput.addEventListener("input", renderDeadlines);
+}
+
+if (filterCourse) {
+
+    filterCourse.addEventListener("change", renderDeadlines);
+}
+
+if (notifyButton) {
+
+    notifyButton.addEventListener("click", enableNotifications);
+}
+
+if (reminderInput) {
+
+    reminderInput.addEventListener("change", function() {
+
+        localStorage.setItem("reminderHours", reminderInput.value);
+
+    });
+}
