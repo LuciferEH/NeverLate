@@ -377,3 +377,79 @@ function renderDeadlines() {
         cardsDiv.appendChild(card);
     }
 }
+
+// NOTIFICATIONS
+
+function enableNotifications() {
+
+    if (!("Notification" in window)) {
+
+        alert("Your browser does not support notifications.");
+        return;
+    }
+
+    Notification.requestPermission().then(function(permission) {
+
+        if (permission === "granted") {
+
+            alert("Notifications enabled!");
+
+        } else {
+
+            alert("Notification permission denied.");
+        }
+    });
+}
+
+
+// CHECKING DEADLINE REMINDER
+
+function checkReminders() {
+
+    if (!("Notification" in window)) {
+        return;
+    }
+
+    if (Notification.permission !== "granted") {
+        return;
+    }
+
+    var reminderHours = 5;
+
+    if (reminderInput) {
+
+        reminderHours = Number(reminderInput.value);
+    }
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        var deadline = deadlines[i];
+
+        if (deadline.completed) {
+            continue;
+        }
+
+        var difference = deadline.dueDate - new Date();
+
+        var hoursLeft = difference / (1000 * 60 * 60);
+
+        if (hoursLeft > 0 && hoursLeft <= reminderHours) {
+
+            if (!notifiedIds.includes(deadline.id)) {
+
+                new Notification("Upcoming Deadline", {
+
+                    body: deadline.title + " is due soon!"
+
+                });
+
+                notifiedIds.push(deadline.id);
+
+                localStorage.setItem(
+                    "notifiedIds",
+                    JSON.stringify(notifiedIds)
+                );
+            }
+        }
+    }
+}
