@@ -1,50 +1,340 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to use - NeverLate</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About | NeverLate</title>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="index.html#deadline-form">Add deadline</a>
-    <a href="about.html">How to use</a>
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+
+    <a href="index.html" class="nav-brand">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGgTFM95v7ylCsmm0ao7IraiYEWobA_M6AHWbixfBLOA&s"
+        alt="IOBM University Logo"
+      >
+      <span>NeverLate.</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#deadline-form" class="nav-button">Add Deadline</a>
+      <a href="about.html" class="active">How to Use</a>
+    </div>
+
   </nav>
 
-  <header class="mt-4">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrJdwFftEH07T1C_YEdBGBPuiOzk_OjtXY9ffDwXtwEQ&s" alt="IOBM logo" class="logo">
-    <h1>How to use</h1>
-    <p>NeverLate helps students keep track of their deadlines.</p>
+
+  <!-- ABOUT HERO -->
+  <header class="about-hero">
+
+    <div class="about-hero-content">
+
+      <span class="hero-tag">MADE FOR THE AMBITIOUS STUDENT</span>
+
+      <h1>Less Stress.<br><span>More Success.</span></h1>
+
+      <p>
+        University life comes with assignments, projects and endless
+        deadlines. NeverLate helps you stay organized, manage your time
+        and focus on what truly matters.
+      </p>
+
+      <a href="index.html#deadline-form" class="hero-button">
+        Start Planning →
+      </a>
+
+      <div class="about-note">
+        <span>✦</span> Your academic life, a little more organized.
+      </div>
+
+    </div>
+
+
+    <!-- SAMPLE DASHBOARD -->
+    <div class="about-preview">
+
+      <div class="preview-top">
+        <div>
+          <small>YOUR PERSONAL PLANNER</small>
+          <h3>Stay on track.</h3>
+        </div>
+
+        <span class="preview-icon">✓</span>
+      </div>
+
+      <div class="preview-task">
+        <span class="preview-dot red-dot"></span>
+
+        <div>
+          <strong>Database Assignment</strong>
+          <small>Computer Science · Urgent</small>
+        </div>
+      </div>
+
+      <div class="preview-task">
+        <span class="preview-dot orange-dot"></span>
+
+        <div>
+          <strong>ICT Presentation</strong>
+          <small>ICT · Due Soon</small>
+        </div>
+      </div>
+
+      <div class="preview-task">
+        <span class="preview-dot green-dot"></span>
+
+        <div>
+          <strong>Programming Project</strong>
+          <small>Programming · Upcoming</small>
+        </div>
+      </div>
+
+      <div class="preview-footer">
+        <span>Plan your week.</span>
+        <span>One task at a time ✦</span>
+      </div>
+
+    </div>
+
   </header>
 
-  <main>
-    <section>
-      <h2>Steps</h2>
-      <ol>
-        <li>Enter the deadline title and course.</li>
-        <li>Choose the due date and time.</li>
-        <li>Click <strong>Add deadline</strong>.</li>
-        <li>Use search or the course filter to find a deadline.</li>
-        <li>Set the reminder hours and click <strong>Enable notifications</strong>.</li>
-      </ol>
-    </section>
 
-    <section>
-      <h2>Card colours</h2>
-      <div class="card urgent">Red: urgent</div>
-      <div class="card soon">Orange: due soon</div>
-      <div class="card later">Green: due later</div>
-    </section>
+  <!-- HOW IT WORKS -->
+  <section class="about-section">
 
-    <section>
-      <h2>Remember</h2>
-      <p class="text-dark mb-0">Keep the NeverLate page open to get reminders.</p>
-    </section>
-  </main>
+    <div class="section-heading">
+      <span class="small-heading">SIMPLE BY DESIGN</span>
+      <h2>How It Works</h2>
+      <p>Three steps. A more organized university life.</p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <span class="step-number">01</span>
+          <span class="step-symbol">＋</span>
+        </div>
+
+        <h3>Add Your Deadlines</h3>
+
+        <p>
+          Enter your task title, course, due date and time.
+          Keep all your academic commitments in one place.
+        </p>
+
+      </div>
+
+
+      <div class="step-card featured-step">
+
+        <div class="step-top">
+          <span class="step-number">02</span>
+          <span class="step-symbol">◷</span>
+        </div>
+
+        <h3>Stay Updated</h3>
+
+        <p>
+          Check your deadlines, search for specific tasks
+          and filter your work by course.
+        </p>
+
+      </div>
+
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <span class="step-number">03</span>
+          <span class="step-symbol">✓</span>
+        </div>
+
+        <h3>Get Things Done</h3>
+
+        <p>
+          Complete your assignments and mark them as done.
+          Watch your to-do list become shorter.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DEADLINE STATUS GUIDE -->
+  <section class="status-section">
+
+    <div class="status-intro">
+
+      <span class="small-heading">AT A GLANCE</span>
+
+      <h2>Know What Needs Your Attention.</h2>
+
+      <p>
+        Your deadline cards use simple colours to help you
+        understand the status of each task.
+      </p>
+
+    </div>
+
+
+    <div class="status-list">
+
+      <div class="status-item">
+
+        <span class="status-dot red-dot"></span>
+
+        <div>
+          <strong>Urgent</strong>
+          <small>Overdue or requiring immediate attention.</small>
+        </div>
+
+        <span class="status-label">PRIORITY</span>
+
+      </div>
+
+
+      <div class="status-item">
+
+        <span class="status-dot orange-dot"></span>
+
+        <div>
+          <strong>Due Soon</strong>
+          <small>Your deadline is within the next 24 hours.</small>
+        </div>
+
+        <span class="status-label">UP NEXT</span>
+
+      </div>
+
+
+      <div class="status-item">
+
+        <span class="status-dot green-dot"></span>
+
+        <div>
+          <strong>Upcoming</strong>
+          <small>You still have time to prepare.</small>
+        </div>
+
+        <span class="status-label">ON TRACK</span>
+
+      </div>
+
+
+      <div class="status-item">
+
+        <span class="status-dot grey-dot"></span>
+
+        <div>
+          <strong>Completed</strong>
+          <small>You've finished this task successfully.</small>
+        </div>
+
+        <span class="status-label">DONE</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STUDY TIPS -->
+  <section class="tips-section">
+
+    <div class="tips-content">
+
+      <span class="small-heading">A LITTLE REMINDER</span>
+
+      <h2>Small Steps.<br>Big Progress.</h2>
+
+      <p>
+        Good planning is not about doing everything at once.
+        It is about knowing what needs to be done and giving
+        yourself enough time to do it.
+      </p>
+
+      <a href="index.html#deadline-form" class="hero-button">
+        Start Planning →
+      </a>
+
+    </div>
+
+
+    <div class="tips-box">
+
+      <h3>Your Study Checklist</h3>
+
+      <p>✓ Add deadlines as soon as you receive them.</p>
+      <p>✓ Check your task list regularly.</p>
+      <p>✓ Prioritize urgent assignments.</p>
+      <p>✓ Mark completed work as done.</p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL MESSAGE -->
+  <section class="about-ending">
+
+    <div>
+
+      <span class="small-heading">YOUR NEXT CHAPTER STARTS HERE</span>
+
+      <h2>Make time for<br>what matters.</h2>
+
+      <p>
+        You have goals to achieve and ideas to explore.
+        Let NeverLate handle the deadlines while you focus
+        on making progress.
+      </p>
+
+      <a href="index.html#deadline-form" class="ending-button">
+        Create Your First Deadline →
+      </a>
+
+    </div>
+
+
+    <div class="ending-decoration">
+      <span>PLAN</span>
+      <span>FOCUS</span>
+      <span>ACHIEVE</span>
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-brand">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGgTFM95v7ylCsmm0ao7IraiYEWobA_M6AHWbixfBLOA&s"
+        alt="IOBM University Logo"
+      >
+      <strong>NeverLate.</strong>
+    </div>
+
+    <p>Plan better. Study smarter. Never miss a deadline.</p>
+    <p>© 2026 NeverLate. All rights reserved.</p>
+
+  </footer>
 
 </body>
 </html>
