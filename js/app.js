@@ -244,3 +244,25 @@ function getDeadlineState(deadline) {
 
     return "Upcoming";
 }
+
+// displaying deadlines
+
+function renderDeadlines() {
+
+    updateCourseFilter();
+
+    cardsDiv.innerHTML = "";
+
+    var searchText = "";
+
+    if (searchInput) {
+        searchText = searchInput.value.toLowerCase();
+    }
+
+    var selectedCourse = "all";
+
+    if (filterCourse) {
+        selectedCourse = filterCourse.value;
+    }
+
+    var visibleDeadlines = [];
