@@ -481,3 +481,11 @@ if (reminderInput) {
 
     });
 }
+
+// STARTING APPLICATION
+
+loadDeadlines();
+
+renderDeadlines();
+
+setInterval(checkReminders, 60000);
