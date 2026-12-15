@@ -267,7 +267,7 @@ function renderDeadlines() {
 
     var visibleDeadlines = [];
 
-    // Filtering deadlines
+    // ffiltering deadlines
 
     for (var i = 0; i < deadlines.length; i++) {
 
@@ -287,7 +287,7 @@ function renderDeadlines() {
         }
     }
 
-    // Sorting deadlines by date using bubble sort
+    // sorting deadlines using bubble sort
 
     for (var i = 0; i < visibleDeadlines.length; i++) {
 
@@ -305,7 +305,7 @@ function renderDeadlines() {
         }
     }
 
-    // Showing empty message
+    // showing empty message
 
     if (visibleDeadlines.length === 0) {
 
@@ -316,7 +316,7 @@ function renderDeadlines() {
         emptyMessage.style.display = "none";
     }
 
-    // Creating deadline cards
+    // creating deadline cards
 
     for (var i = 0; i < visibleDeadlines.length; i++) {
 
