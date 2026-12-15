@@ -1,51 +1,6 @@
-/* the Body */
+/* ===== General ===== */
 * {
   box-sizing: border-box;
-}
-p{
-  color: #FFFDD0;
-}
-.photo-strip {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.photo-strip img {
-  width: 100%;
-  height: 95px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 253, 208, 0.3);
-}
-.side-pic {
-  display: block;
-  width: 50%;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  border: 1px solid rgba(255, 253, 208, 0.3);
-}
-
-
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 35px;
-  margin-top: 15px;
-}
-
-
-a{
-  color: #FFFDD0;
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
-  color: black;
 }
 
 body {
@@ -57,68 +12,153 @@ body {
   font-family: Arial, sans-serif;
 }
 
-/* te Header */
+a {
+  color: #FFFDD0;
+  text-decoration: none;
+}
+
+/* ===== Ribbon menu ===== */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #EAE0C8;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+  animation: slide-down 0.8s ease;
+}
+
+nav a {
+  color: #770737;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #770737;
+  color: #FFFDD0;
+  transform: translateY(-3px);
+}
+
+/* ===== Header ===== */
 header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 header h1 {
   color: #FFFDD0;
-  font-size: 50px;
-}
-#yay{
-  color: #4C1C24;
-  font-size: 12px;
-  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 48px;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
 }
 
-/*  Form and controls */
+header p {
+  color: #FFFDD0;
+  font-style: italic;
+}
+
+/* ===== Picture carousel (Bootstrap) ===== */
+.carousel-inner {
+  border-radius: 16px;
+  border: 2px solid #EAE0C8;
+}
+
+/* stop our button hover style from colouring the arrows */
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background: none;
+  transform: none;
+}
+
+.carousel-item img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  bottom: 20px;
+  padding: 4px;
+  font-weight: bold;
+  text-shadow: 0 1px 6px black;
+}
+
+/* ===== Form and controls ===== */
 #deadline-form,
 section {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px;
+  padding: 24px;
   margin-bottom: 20px;
   background: #EAE0C8;
-  border: 1px solid #d8dee8;
-  border-radius: 8px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px #4C1C24;
 }
 
-/* this part is for the Labels and the inputs */
 label {
   font-weight: bold;
+  color: #4C1C24;
 }
 
 input,
 select {
   padding: 10px;
-  border: 1px solid #d8dee8;
-  border-radius: 6px;
+  border: 1px solid #c9bb99;
+  border-radius: 8px;
+  background: #fffef5;
 }
 
-/*  Buttons */
+input:focus,
+select:focus {
+  outline: 2px solid #770737;
+}
+
+#yay {
+  color: #4C1C24;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ===== Buttons ===== */
 button {
-  padding: 10px;
+  padding: 11px;
   background: #7F1734;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #4C1C24;
+  transform: translateY(-2px);
 }
 
 .delete-btn {
   background: #c43d3d;
 }
 
-/*  Cards */
+/* ===== Cards ===== */
 .card {
   padding: 16px;
   margin-bottom: 12px;
-  background: white;
-  border: 1px solid #d8dee8;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px #cccccc;
+  background: #FFFDD0;
+  border-radius: 12px;
+  transition: 0.3s;
+  animation: slide-down 0.5s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
 }
 
 .card-actions {
@@ -126,7 +166,6 @@ button {
   justify-content: space-between;
 }
 
-/*  Card colours */
 .urgent {
   border-left: 6px solid red;
 }
@@ -148,24 +187,41 @@ button {
   text-decoration: line-through;
 }
 
-/*  Empty message */
 #empty-message {
+  color: #FFFDD0;
   text-align: center;
 }
 
+/* ===== Animations ===== */
+@keyframes slide-down {
+  from { transform: translateY(-30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
 
-/* if its a  Phone screen */
+/* ===== Phone screen ===== */
 @media (max-width: 600px) {
   body {
     padding: 10px;
+  }
+
+  header h1 {
+    font-size: 36px;
   }
 
   .card-actions {
     flex-direction: column;
     gap: 10px;
   }
-  button:hover {
-  background: red;
 }
 
+/* ===== IOBM logo ===== */
+.logo {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 10px;
+  padding: 8px;
+  object-fit: contain;
+  background: #FFFDD0;
+  border-radius: 50%;
 }
