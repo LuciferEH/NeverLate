@@ -266,3 +266,114 @@ function renderDeadlines() {
     }
 
     var visibleDeadlines = [];
+
+    // Filtering deadlines
+
+    for (var i = 0; i < deadlines.length; i++) {
+
+        var deadline = deadlines[i];
+
+        var matchesSearch =
+            deadline.title.toLowerCase().includes(searchText) ||
+            deadline.course.toLowerCase().includes(searchText);
+
+        var matchesCourse =
+            selectedCourse === "all" ||
+            deadline.course === selectedCourse;
+
+        if (matchesSearch && matchesCourse) {
+
+            visibleDeadlines.push(deadline);
+        }
+    }
+
+    // Sorting deadlines by date using bubble sort
+
+    for (var i = 0; i < visibleDeadlines.length; i++) {
+
+        for (var j = 0; j < visibleDeadlines.length - 1; j++) {
+
+            if (visibleDeadlines[j].dueDate >
+                visibleDeadlines[j + 1].dueDate) {
+
+                var temp = visibleDeadlines[j];
+
+                visibleDeadlines[j] = visibleDeadlines[j + 1];
+
+                visibleDeadlines[j + 1] = temp;
+            }
+        }
+    }
+
+    // Showing empty message
+
+    if (visibleDeadlines.length === 0) {
+
+        emptyMessage.style.display = "block";
+
+    } else {
+
+        emptyMessage.style.display = "none";
+    }
+
+    // Creating deadline cards
+
+    for (var i = 0; i < visibleDeadlines.length; i++) {
+
+        var deadline = visibleDeadlines[i];
+
+        var card = document.createElement("div");
+
+        card.className = "deadline-card";
+
+        var heading = document.createElement("h3");
+
+        heading.textContent = deadline.title;
+
+        var course = document.createElement("p");
+
+        course.textContent = "Course: " + deadline.course;
+
+        var date = document.createElement("p");
+
+        date.textContent = "Due: " + deadline.dueDate.toLocaleString();
+
+        var status = document.createElement("p");
+
+        status.textContent = "Status: " + getDeadlineState(deadline);
+
+        var completeButton = document.createElement("button");
+
+        completeButton.textContent =
+            deadline.completed ? "Undo" : "Complete";
+
+        completeButton.addEventListener("click", function(id) {
+
+            return function() {
+                toggleDeadline(id);
+            };
+
+        }(deadline.id));
+
+        var deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function(id) {
+
+            return function() {
+                deleteDeadline(id);
+            };
+
+        }(deadline.id));
+
+        card.appendChild(heading);
+        card.appendChild(course);
+        card.appendChild(date);
+        card.appendChild(status);
+        card.appendChild(completeButton);
+        card.appendChild(deleteButton);
+
+        cardsDiv.appendChild(card);
+    }
+}
