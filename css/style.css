@@ -1,7 +1,10 @@
-
-
 * {
   box-sizing: border-box;
+}
+
+/* NEW: smooth scrolling when clicking "Add Deadline" */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -26,6 +29,7 @@ span {
 }
 
 
+/* ---------- NAVBAR ---------- */
 
 .navbar {
   background: #5B2333;
@@ -34,6 +38,10 @@ span {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  /* NEW: navbar stays at the top while scrolling */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .nav-brand {
@@ -79,9 +87,16 @@ span {
   color: #5B2333;
   padding: 9px 17px;
   border-radius: 25px;
+  transition: background 0.2s;
+}
+
+.nav-links .nav-button:hover {
+  background: #EAE0C8;
+  text-decoration: none;
 }
 
 
+/* ---------- HERO + BUTTONS ---------- */
 
 .hero-tag {
   display: inline-block;
@@ -93,10 +108,23 @@ span {
   font-weight: bold;
 }
 
-.small-heading, .panel-tag {
+/* FIXED: small headings were light-coloured on light backgrounds (invisible) */
+.small-heading {
+  color: #5B2333;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.panel-tag {
   color: #F5F1E8;
   font-size: 12px;
   font-weight: bold;
+}
+
+/* small headings inside dark boxes stay light */
+.deadline-list .small-heading,
+.about-ending .small-heading {
+  color: #F5F1E8;
 }
 
 .hero-button, .ending-button {
@@ -108,12 +136,13 @@ span {
   text-decoration: none;
   font-weight: bold;
   margin-top: 15px;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .hero-button:hover, .ending-button:hover {
   background: #4C1C24;
+  transform: translateY(-2px);
 }
-
 
 
 .hero {
@@ -144,6 +173,8 @@ span {
   height: 330px;
   object-fit: cover;
   border-radius: 20px;
+  /* NEW: soft shadow */
+  box-shadow: 0 8px 22px rgba(91, 35, 51, 0.25);
 }
 
 .hero-note, .about-note {
@@ -152,6 +183,7 @@ span {
 }
 
 
+/* ---------- CAROUSEL ---------- */
 
 .carousel-section {
   max-width: 1050px;
@@ -191,6 +223,7 @@ span {
 }
 
 
+/* ---------- WORKSPACE ---------- */
 
 .workspace-intro {
   text-align: center;
@@ -210,6 +243,10 @@ span {
   gap: 25px;
 }
 
+/* NEW: stops the sticky navbar from covering the form after scrolling */
+#deadline-form {
+  scroll-margin-top: 90px;
+}
 
 
 .form-panel, .controls-panel, .deadline-list {
@@ -217,6 +254,8 @@ span {
   color: #F5F1E8;
   padding: 25px;
   border-radius: 18px;
+  /* NEW: soft shadow */
+  box-shadow: 0 6px 18px rgba(91, 35, 51, 0.25);
 }
 
 .form-panel, .controls-panel {
@@ -256,6 +295,13 @@ span {
   border-radius: 9px;
 }
 
+/* NEW: clear outline when you click inside a field */
+.form-panel input:focus,
+.controls-panel input:focus,
+.controls-panel select:focus {
+  outline: 3px solid #EAE0C8;
+}
+
 .form-panel button, .controls-panel button {
   background: #F5F1E8;
   color: #4C1C24;
@@ -290,10 +336,27 @@ span {
 }
 
 
+/* ---------- DEADLINE LIST ---------- */
 
 .deadline-list {
   max-width: 1110px;
   margin: 35px auto 70px;
+}
+
+/* NEW: colour guide above the cards */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #F5F1E8;
 }
 
 #cards {
@@ -302,45 +365,75 @@ span {
   margin-top: 20px;
 }
 
-.card {
+/* FIXED: your JavaScript creates cards with the class "deadline-card",
+   so the CSS must use that name (it used ".card" before). */
+.deadline-card {
   background: #F5F1E8;
   color: #29232A;
   border: 1px solid #EAE0C8;
+  border-left: 6px solid #999;
   border-radius: 14px;
   padding: 18px;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.card h3 {
+.deadline-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.deadline-card h3 {
   color: #4C1C24;
+  margin-top: 0;
 }
 
-.card p {
+.deadline-card p {
   color: #29232A;
+  margin: 4px 0;
 }
 
-.card span {
-  color: #5B2333;
-}
+/* STATUS COLOURS
+   The JavaScript adds one of these classes to each card:
+   urgent = overdue or less than 1 hour left   (red)
+   soon   = less than 24 hours left            (orange)
+   later  = more than 24 hours left            (green)
+   done   = completed                          (grey)      */
 
-.urgent { border-left: 6px solid #D9534F; }
-.soon { border-left: 6px solid #E6A23C; }
-.later { border-left: 6px solid #5B9A75; }
+.urgent { border-left-color: #D9534F; background: #FBEAEA; }
+.soon   { border-left-color: #E6A23C; background: #FDF3E1; }
+.later  { border-left-color: #5B9A75; background: #EAF4EE; }
 
 .done {
+  border-left-color: #999;
   background: #EEEAE2;
 }
 
-.card button {
+.done h3 {
+  text-decoration: line-through;
+}
+
+/* The 3rd paragraph in each card is the "Status: ..." line */
+.urgent p:nth-of-type(3) { color: #C9302C; font-weight: bold; }
+.soon p:nth-of-type(3)   { color: #B7791F; font-weight: bold; }
+.later p:nth-of-type(3)  { color: #2F7A4F; font-weight: bold; }
+.done p:nth-of-type(3)   { color: #666666; font-weight: bold; }
+
+.deadline-card button {
   background: #4C1C24;
   color: #F5F1E8;
   border: none;
   border-radius: 8px;
   padding: 8px 12px;
-  margin: 5px 4px 0 0;
+  margin: 8px 4px 0 0;
   cursor: pointer;
 }
 
+.deadline-card button:hover {
+  background: #5B2333;
+}
 
+
+/* ---------- ABOUT PAGE ---------- */
 
 .about-hero {
   max-width: 1150px;
@@ -367,12 +460,12 @@ span {
 }
 
 
-
 .about-preview {
   background: #5B2333;
   color: #F5F1E8;
   padding: 25px;
   border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(91, 35, 51, 0.25);
 }
 
 .about-preview span {
@@ -414,6 +507,7 @@ span {
   width: 12px;
   height: 12px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .red-dot { background: #D9534F; }
@@ -439,6 +533,12 @@ span {
   border: 1px solid #EAE0C8;
   padding: 25px;
   border-radius: 18px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
 }
 
 .step-top {
@@ -466,7 +566,6 @@ span {
 .step-card p {
   font-size: 14px;
 }
-
 
 
 .status-section {
@@ -517,7 +616,6 @@ span {
 }
 
 
-
 .tips-section {
   max-width: 1050px;
   margin: 70px auto;
@@ -542,7 +640,6 @@ span {
   padding: 25px;
   border-radius: 15px;
 }
-
 
 
 .about-ending {
@@ -579,6 +676,7 @@ span {
 }
 
 
+/* ---------- FOOTER ---------- */
 
 .footer {
   background: #4C1C24;
@@ -589,7 +687,10 @@ span {
 }
 
 .footer-brand {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
   font-size: 22px;
 }
 
@@ -598,12 +699,17 @@ span {
   height: 38px;
 }
 
+.footer-brand strong {
+  color: #F5F1E8;
+}
+
 .footer p {
   color: #F5F1E8;
   font-size: 13px;
 }
 
 
+/* ---------- MOBILE ---------- */
 
 @media (max-width: 768px) {
   .hero, .tips-section, .about-ending {

@@ -1,5 +1,4 @@
-
- // Getting HTML Elements
+// Getting HTML Elements
 var form = document.getElementById("deadline-form");
 
 var titleInput = document.getElementById("title");
@@ -236,6 +235,11 @@ function getDeadlineState(deadline) {
         return "Overdue";
     }
 
+    // NEW: less than 1 hour left
+    if (difference < 1000 * 60 * 60) {
+        return "Urgent";
+    }
+
     var hours = Math.floor(difference / (1000 * 60 * 60));
 
     if (hours < 24) {
@@ -325,6 +329,19 @@ function renderDeadlines() {
         var card = document.createElement("div");
 
         card.className = "deadline-card";
+
+        // NEW: add a colour class depending on the status
+        var state = getDeadlineState(deadline);
+
+        if (state === "Completed") {
+            card.className += " done";
+        } else if (state === "Overdue" || state === "Urgent") {
+            card.className += " urgent";
+        } else if (state === "Due Soon") {
+            card.className += " soon";
+        } else {
+            card.className += " later";
+        }
 
         var heading = document.createElement("h3");
 
@@ -489,3 +506,6 @@ loadDeadlines();
 renderDeadlines();
 
 setInterval(checkReminders, 60000);
+
+// NEW: refresh the cards every minute so the colours update with time
+setInterval(renderDeadlines, 60000);
